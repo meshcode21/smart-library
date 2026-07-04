@@ -31,6 +31,7 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     setIsLoading(true);
     // Handle form submission logic here
     const formData = new FormData(event.currentTarget)
+    
     const name = formData.get("name")
     const email = formData.get("email")
     const password = formData.get("password")
@@ -44,13 +45,14 @@ export function SignupForm({ ...props }: React.ComponentProps<typeof Card>) {
     setIsConfirmPasswordValid(true);
 
     try{
-      const res = await fetch("/api/signup", {
+      const res = await fetch("/api/users/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ name, email, password }),
-      })
+      });
+      
       if (!res.ok) {
         // Handle error response from the server
         const errorData = await res.json();

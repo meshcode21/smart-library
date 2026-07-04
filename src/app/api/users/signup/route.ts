@@ -1,7 +1,8 @@
 import bcrypt from "bcryptjs";
 import { query } from "@/lib/db";
+import { NextResponse, NextRequest } from "next/server";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   //Parse the incoming JSON data
   try{
 
@@ -10,15 +11,15 @@ export async function POST(request: Request) {
     const passwordHash = await bcrypt.hash(password, 10);
   
     // Insert the new user into the database
-    const result = await query(
+    await query(
       "INSERT INTO users (full_name, email, password_hash) VALUES ($1, $2, $3)",
       [name, email, passwordHash]
     );
     
-    return Response.json({ message: "Signup successful" });
+    return NextResponse.json({ message: "Signup successful" });
   }catch(error){
     console.error("Error parsing request body:", error);
-    return new Response(JSON.stringify({ message: "Invalid request body" }), { status: 400 });
+    return NextResponse.json({ message: "Invalid request body" }, { status: 400 });
   }
 
   

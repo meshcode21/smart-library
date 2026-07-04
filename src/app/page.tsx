@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { LoginOutButton, ViewDemoButton } from "@/components/landingPageBtns";
 
 export default function LandingPage() {
   return (
@@ -8,9 +9,7 @@ export default function LandingPage() {
       <nav className="flex items-center justify-between p-6 border-b">
         <h1 className="text-2xl font-bold text-primary">SmartLib SaaS</h1>
         <div className="space-x-4">
-          <Link href="/login">
-            <Button variant="ghost">Login</Button>
-          </Link>
+          <LoginOutButton />
           <Button>Get Started</Button>
         </div>
       </nav>
@@ -25,16 +24,13 @@ export default function LandingPage() {
           manage members, and automate checkouts with ease.
         </p>
         <div className="flex gap-4">
-          <Link href="/login">
+
+          <Link href={"/signup"}>
             <Button size="lg" className="px-8">
               Open Your Library
             </Button>
           </Link>
-          <Link href="/login">
-            <Button size="lg" variant="outline">
-              View Demo
-            </Button>
-          </Link>
+          <ViewDemoButton />
         </div>
       </main>
 
